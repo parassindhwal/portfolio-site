@@ -20,9 +20,10 @@ export const experience: Experience[] = [
     location: "Noida, India",
     start: "Mar 2022",
     end: "Present",
-    highlightCount: 4,
+    highlightCount: 5,
     highlights: [
-      "**Migrating a production app from Vue.js to Next.js** (React, TypeScript), building pages and reusable components for the new codebase.",
+      "**Rebuilding Ticket Generator from Vue.js on Next.js 16 + React 19** (App Router, TypeScript, Tailwind, TanStack Query); own event creation, the event-page editor and the public event page with checkout, and wrote the architecture decision records for them.",
+      "**Led the in-house design system** (Vue 3, TypeScript, SCSS tokens over Element Plus) as primary contributor, building its foundations and 11 of 26 components, and migrated the app's UI onto it.",
       "**Architected a browser-based design tool** on Fabric.js (HTML5 Canvas) with dynamic text, image manipulation and a custom undo/redo state system.",
       "**Improved Core Web Vitals and SEO architecture**, raising search rankings and cutting page load times; implemented site-wide cache busting so releases reach users immediately.",
       "**Built a lightweight vanilla-JS editable data grid** and a high-performance bulk QR generation engine, replacing heavy third-party dependencies.",
@@ -31,7 +32,7 @@ export const experience: Experience[] = [
       "**Integrated Square payments via OAuth** so US organizers can connect their own Square accounts and receive ticket payments directly.",
       "**Building REST APIs on Django + PostgreSQL** as part of the backend migration, alongside existing Node.js services.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Vue 3", "Pinia", "Fabric.js", "Node.js", "Django", "PostgreSQL"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Vue 3", "Pinia", "Element Plus", "SCSS", "Fabric.js", "Node.js", "Django", "PostgreSQL"],
   },
   {
     company: "Cognizant",

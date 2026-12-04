@@ -7,7 +7,7 @@ export const profile = {
   coreStack: "React, Next.js, TypeScript",
   headline: "Frontend engineer building fast, complex React & Next.js apps.",
   tagline:
-    "I build rich interactive UIs (canvas editors, data grids) and keep them fast. Currently building pages and components for a production Vue → Next.js migration.",
+    "I build design systems and rich interactive UIs, and keep them fast. Currently rebuilding a production event-ticketing SaaS on Next.js 16 and React 19, where I own event creation, the page editor and checkout.",
   location: "Noida, India",
   // Set to undefined to hide the "open to work" badge.
   availability: "Open to Senior Frontend roles · Remote / India" as string | undefined,
@@ -19,22 +19,22 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/paras-sindhwal-b3736712a/",
   },
   about: [
-    "I'm a frontend engineer (SDE-II) with 6+ years of experience shipping SaaS products in JavaScript and TypeScript. Right now I'm helping migrate a production Vue.js app to Next.js, building the pages and reusable components of the new codebase.",
-    "I like the hard parts of the frontend: rich interactive UIs like canvas-based design tools and editable data grids, plus the unglamorous work of making pages fast. Core Web Vitals, SEO architecture and cache-busting releases are part of my day job.",
+    "I'm a frontend engineer (SDE-II) with 6+ years of experience shipping SaaS products in JavaScript and TypeScript. Right now I'm rebuilding a production Vue.js app on Next.js 16 and React 19, where I own the event experience end to end and write the architecture decision records for it.",
+    "I like the hard parts of the frontend: design systems that a whole product is built on, rich interactive UIs like canvas-based design tools and editable data grids, plus the unglamorous work of making pages fast. Core Web Vitals, SEO architecture and cache-busting releases are part of my day job.",
     "I'm comfortable across the stack when a feature needs it. I've built REST APIs with Node.js and Django and integrated third-party payments end-to-end.",
   ],
   strengths: [
     {
-      title: "Complex interactive UIs",
-      body: "Architected a canvas-based design editor (Fabric.js) with a custom undo/redo system, and built an editable data grid from scratch.",
+      title: "Next.js & React platforms",
+      body: "Rebuilding a production SaaS on Next.js 16 + React 19: I own event creation, the page editor and checkout, a shared rendering package, and the ADRs behind them.",
+    },
+    {
+      title: "Design systems & UI architecture",
+      body: "Led an in-house Vue 3 + TypeScript component library (26 components, semantic SCSS tokens) and migrated the product's UI onto it. Also built a canvas-based design editor.",
     },
     {
       title: "Performance & SEO",
       body: "Improved Core Web Vitals and SEO architecture in production, and shipped site-wide cache busting so releases reach users immediately.",
-    },
-    {
-      title: "Architecture & migrations",
-      body: "Migrating a production Vue app to Next.js + TypeScript, refactored a legacy SSR app to Vue 3 + Pinia, and owned two products end-to-end.",
     },
   ],
 } as const;

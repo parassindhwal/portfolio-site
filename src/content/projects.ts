@@ -26,51 +26,67 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "canvas-design-tool",
-    title: "Canvas design tool",
+    slug: "ticket-generator-nextjs",
+    title: "Ticket Generator on Next.js",
     kind: "work",
+    year: "2026",
     summary:
-      "A browser-based design editor for tickets and QR assets, with dynamic text, image manipulation and a custom undo/redo system.",
-    stack: ["Fabric.js", "HTML5 Canvas", "JavaScript"],
+      "Rebuilding a production event-ticketing SaaS from Vue.js onto a Next.js 16 + React 19 monorepo. I own event creation, the event-page editor, and the public event page with checkout.",
+    stack: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Zustand", "React Hook Form + Zod", "next-intl", "Vitest", "Turborepo"],
     featured: true,
     caseStudy: {
-      // TODO: add a sentence on who uses it and why it was needed.
       context:
-        "Event organizers needed to design their own tickets and QR-code assets without leaving the product or learning a separate design tool.",
-      role: "Architected the editor: its structure, state model and core editing features.",
+        "Ticket Generator's Vue.js app is being rebuilt as a Next.js 16 + React 19 monorepo (pnpm + Turborepo): a logged-in dashboard and a public app that serves published event pages, sharing a UI kit, a design system, types and an event-page package. The new app runs alongside the old one, with a compatible login, so customers can switch back while each area moves over. Across both apps the team has built about 90 pages so far.",
+      role: "Since joining the rebuild in October 2026 I've been its most active contributor, owning the event experience end to end: event creation and management, the event-page editor, the public guest event page with its checkout, and the shared package that defines and renders event pages in both apps. I also wrote the architecture decision records (ADRs) for my area.",
       built: [
-        "Built the editor on Fabric.js (HTML5 Canvas), with dynamic text and image manipulation.",
-        "Designed a custom undo/redo state system for the editor.",
-        // TODO: add a technical detail you're proud of (performance, export pipeline, etc.).
+        "Event creation and management: time-zone-correct scheduling, currencies, ticket tiers including multi-entry tiers, drafts with revisions, duplicating an event onto new dates, read-only ended events, and Live / Upcoming / Ended / Drafts views.",
+        "A fixed-layout event-page editor with a section rail, autosave, a publish flow with a pre-publish checklist, a live checkout panel and a test checkout in preview.",
+        "The public, guest-facing event page and its checkout flow in the public Next.js app.",
+        "A shared event-page package: one content model and renderer used by both the dashboard (editor preview) and the public app (live page).",
+        "Moved event creation onto the new design system and extended the system with a multi-select dropdown.",
+        "Vitest suites for events, the editor and the event-page package, plus QA hardening for keyboard focus and accessibility, dark mode, right-to-left layouts and form error states.",
       ],
       decisions: [
-        "Built undo/redo as a dedicated, custom state system for the editor rather than an off-the-shelf add-on.",
-        // TODO: say WHY (that's what shows seniority), and add another trade-off (why Fabric.js, how designs are saved/exported).
+        "Wrote the ADR to replace a free-form block builder with a fixed-layout editor, trading unlimited flexibility for pages that are predictable to edit and render.",
+        "Made one content model and renderer the single source of truth for both apps, so the editor preview always matches the published page.",
+        "Made event creation idempotent, so a double click or a network retry can't create duplicate events.",
+        "Wrote the ADR for a gateway registry, so new payment providers plug in without changing existing checkout code (open/closed principle).",
+        "Wrote the ADRs for shipping section drag-and-drop behind a feature flag, and for a production-readiness QA pass before launch.",
       ],
-      outcome: ["Organizers can design branded tickets and QR assets without leaving the product."],
+      outcome: [
+        "The event experience (creation, editing, publishing and the guest-facing page) is built on the new Next.js stack, with tests and ADRs that document how it works and why.",
+        "Preview and live pages can't drift apart, because both apps render from the same package.",
+      ],
     },
   },
   {
-    slug: "vue-to-nextjs-migration",
-    title: "Vue → Next.js migration",
+    slug: "design-system",
+    title: "Design system & component library",
     kind: "work",
+    year: "2024–26",
     summary:
-      "Migrating the production Ticket Generator web app from Vue.js to Next.js (React, TypeScript): pages and reusable components for the new codebase.",
-    stack: ["Next.js", "React", "TypeScript", "Vue.js"],
+      "An in-house Vue 3 + TypeScript component library with semantic SCSS design tokens, used across every major area of an event-ticketing SaaS.",
+    stack: ["Vue 3", "TypeScript", "SCSS", "Element Plus", "Vite"],
     featured: true,
     caseStudy: {
-      // TODO: add why the team chose to migrate (SEO, ecosystem, hiring, performance…).
       context:
-        "Ticket Generator is a production event and ticketing SaaS built on Vue.js. The team is moving it to Next.js with React and TypeScript.",
-      // TODO: describe your exact scope (which areas or pages you own).
-      role: "Contributor to the migration, building pages and reusable components in the new codebase.",
+        "Ticket Generator is a large event-ticketing product. Its colors lived in an ad-hoc stylesheet, and buttons, inputs and other controls were hand-rolled across dozens of screens.",
+      role: "Led the design system and was its primary contributor, working with one other engineer. I built all three foundation files (color tokens, typography, shared styles) and 11 of its 26 components: Button, Input, Select, SelectView, RadioButton, Chip, Tabs, Table, Drawer, Popconfirm and the icon wrapper.",
       built: [
-        "Built pages of the new Next.js app in React and TypeScript.",
-        "Built reusable components shared across the new codebase.",
-        // TODO: add specifics (data fetching approach, component library, routing, testing).
+        "Semantic color tokens (primary, hover, disabled, error, success, caution, placeholder, borders, backgrounds) and a typography scale (headlines, subtitles, helper, error and link styles) in SCSS.",
+        "Core form and navigation components on Vue 3 + TypeScript, built on top of Element Plus with a consistent visual layer.",
+        "A Button variants API covering type, size, icon, round, plain, disabled and loading states, which became the most widely used component in the app.",
+        "Custom keyboard focus styles (:focus-visible) on the core controls.",
       ],
-      // TODO: add decisions such as how you ran old and new apps side by side, or how you typed APIs.
-      outcome: ["The product is moving onto a typed React + Next.js codebase, built from reusable components."],
+      decisions: [
+        "Wrapped Element Plus instead of rebuilding from scratch, keeping its keyboard handling and accessibility behavior while giving the team one consistent look and a smaller, product-specific API.",
+        "Named tokens by meaning (primary, error, disabled) rather than by color, and replaced the old ad-hoc color file with a single, cleaner token file.",
+        "Migrated the app onto each primitive right after building it, rather than letting old and new UI coexist: Button across 86 files the day after it shipped, then Input across 45.",
+      ],
+      outcome: [
+        "Adopted across about 80 files and every major product area: event creation and management, ticket design, bulk generation, campaigns and email, onboarding and login, account settings and billing.",
+        "The Button component alone is referenced in more than 160 files.",
+      ],
     },
   },
   {
@@ -115,6 +131,31 @@ export const projects: Project[] = [
         "Chose a purpose-built vanilla-JS grid over a general-purpose library, cutting dependency weight and keeping full control of behavior.",
       ],
       outcome: ["Replaced heavy third-party dependencies with lean, purpose-built code."],
+    },
+  },
+  {
+    slug: "canvas-design-tool",
+    title: "Canvas design tool",
+    kind: "work",
+    summary:
+      "A browser-based design editor for tickets and QR assets, with dynamic text, image manipulation and a custom undo/redo system.",
+    stack: ["Fabric.js", "HTML5 Canvas", "JavaScript"],
+    featured: false,
+    caseStudy: {
+      // TODO: add a sentence on who uses it and why it was needed.
+      context:
+        "Event organizers needed to design their own tickets and QR-code assets without leaving the product or learning a separate design tool.",
+      role: "Architected the editor: its structure, state model and core editing features.",
+      built: [
+        "Built the editor on Fabric.js (HTML5 Canvas), with dynamic text and image manipulation.",
+        "Designed a custom undo/redo state system for the editor.",
+        // TODO: add a technical detail you're proud of (performance, export pipeline, etc.).
+      ],
+      decisions: [
+        "Built undo/redo as a dedicated, custom state system for the editor rather than an off-the-shelf add-on.",
+        // TODO: say WHY (that's what shows seniority), and add another trade-off (why Fabric.js, how designs are saved/exported).
+      ],
+      outcome: ["Organizers can design branded tickets and QR assets without leaving the product."],
     },
   },
   {
