@@ -1,3 +1,15 @@
+/** Shown first, emphasized. Keep this to your strongest 6–8. */
+export const coreSkills = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Vue 3",
+  "Tailwind CSS",
+  "HTML5 Canvas",
+  "Core Web Vitals",
+];
+
+/** Everything else, grouped. Recruiters keyword-search, so keep it complete. */
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "Frontend",

@@ -64,11 +64,23 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <CaseSection title="Context">
           <p>{caseStudy.context}</p>
         </CaseSection>
+        {caseStudy.role && (
+          <CaseSection title="My role">
+            <p>{caseStudy.role}</p>
+          </CaseSection>
+        )}
         <CaseSection title="What I built">
           <ul className="list-disc space-y-2 pl-5 marker:text-accent">
             {caseStudy.built.map((b) => <li key={b.slice(0, 32)}>{b}</li>)}
           </ul>
         </CaseSection>
+        {caseStudy.decisions && caseStudy.decisions.length > 0 && (
+          <CaseSection title="Key decisions">
+            <ul className="list-disc space-y-2 pl-5 marker:text-accent">
+              {caseStudy.decisions.map((d) => <li key={d.slice(0, 32)}>{d}</li>)}
+            </ul>
+          </CaseSection>
+        )}
         <CaseSection title="Outcome">
           <ul className="list-disc space-y-2 pl-5 marker:text-accent">
             {caseStudy.outcome.map((o) => <li key={o.slice(0, 32)}>{o}</li>)}

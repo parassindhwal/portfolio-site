@@ -8,9 +8,9 @@ import { ThemeToggle } from "./ThemeToggle";
 import { profile } from "@/content/profile";
 
 const nav = [
-  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -49,6 +49,17 @@ export function Header() {
       {n.label}
     </Link>
   ));
+  links.push(
+    <Link
+      key="resume"
+      href="/resume"
+      onClick={() => setOpen(false)}
+      aria-current={pathname === "/resume" ? "page" : undefined}
+      className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current]:text-fg aria-[current]:font-medium"
+    >
+      Resume
+    </Link>,
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-bg/80 backdrop-blur-md">

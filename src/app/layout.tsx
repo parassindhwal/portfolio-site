@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { profile, siteUrl } from "@/content/profile";
@@ -33,6 +34,20 @@ export const viewport: Viewport = {
   ],
 };
 
+// Structured data so search engines understand who this site is about.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: siteUrl,
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Noida", addressCountry: "IN" },
+  knowsAbout: ["React", "Next.js", "TypeScript", "Vue.js", "Web performance", "Frontend architecture"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Graphic Era Hill University" },
+  sameAs: [profile.socials.github, profile.socials.linkedin],
+};
+
 // Runs before paint so the saved/system theme applies with no flash.
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})()`;
 
@@ -62,6 +77,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
+        <Analytics />
       </body>
     </html>
   );

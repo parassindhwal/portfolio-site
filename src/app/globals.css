@@ -72,6 +72,45 @@ body {
   }
 }
 
+/* Print (used by /resume → Download PDF): plain black-on-white, no site chrome. */
+@media print {
+  :root,
+  .dark {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --fg: #000000;
+    --muted: #222222;
+    --border: #bbbbbb;
+    --accent: #0f766e;
+    color-scheme: light;
+  }
+  @page {
+    margin: 14mm 14mm;
+  }
+  body > header,
+  body > footer,
+  body > a[href="#main"],
+  .no-print {
+    display: none !important;
+  }
+  html {
+    font-size: 12px;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .resume {
+    padding-top: 0 !important;
+  }
+  .resume a {
+    text-decoration: none;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

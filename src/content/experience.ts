@@ -5,7 +5,10 @@ export type Experience = {
   location: string;
   start: string;
   end: string; // "Present" for the current role
+  /** Use **double asterisks** to bold the key phrase of a bullet. */
   highlights: string[];
+  /** How many highlights show before "Show more". Omit to show all. */
+  highlightCount?: number;
   stack: string[];
 };
 
@@ -17,14 +20,16 @@ export const experience: Experience[] = [
     location: "Noida, India",
     start: "Mar 2022",
     end: "Present",
+    highlightCount: 4,
     highlights: [
-      "Migrating the Ticket Generator web app from Vue.js to Next.js (React, TypeScript), building pages and reusable components for the new codebase.",
-      "Built organizer-facing event and guest management features (event creation, guest lists, ticketing flows) end-to-end across frontend and backend.",
-      "Integrated Square payments via OAuth so US organizers can connect their own Square accounts and get paid for tickets directly.",
-      "Architected a browser-based design tool on Fabric.js (HTML5 Canvas) with dynamic text, image manipulation and a custom undo/redo system.",
-      "Built a high-performance bulk QR generation engine and a lightweight vanilla-JS editable data grid that replaced heavy third-party dependencies.",
-      "Improved Core Web Vitals and SEO architecture, raising search rankings and cutting load times; added site-wide cache busting so releases reach users immediately.",
-      "Building REST APIs on Django + PostgreSQL alongside existing Node.js services.",
+      "**Migrating a production app from Vue.js to Next.js** (React, TypeScript), building pages and reusable components for the new codebase.",
+      "**Architected a browser-based design tool** on Fabric.js (HTML5 Canvas) with dynamic text, image manipulation and a custom undo/redo state system.",
+      "**Improved Core Web Vitals and SEO architecture**, raising search rankings and cutting page load times; implemented site-wide cache busting so releases reach users immediately.",
+      "**Built a lightweight vanilla-JS editable data grid** and a high-performance bulk QR generation engine, replacing heavy third-party dependencies.",
+      "**Built event and guest management features end-to-end** (event creation, guest lists, ticketing flows) across frontend and backend.",
+      "**Refactored an SSR app to Vue 3 + Pinia** from legacy template engines with no build step; owned two feature-freeze products end-to-end for uptime and security.",
+      "**Integrated Square payments via OAuth** so US organizers can connect their own Square accounts and receive ticket payments directly.",
+      "**Building REST APIs on Django + PostgreSQL** as part of the backend migration, alongside existing Node.js services.",
     ],
     stack: ["Next.js", "React", "TypeScript", "Vue 3", "Pinia", "Fabric.js", "Node.js", "Django", "PostgreSQL"],
   },
@@ -35,8 +40,8 @@ export const experience: Experience[] = [
     start: "Jul 2020",
     end: "Mar 2022",
     highlights: [
-      "Ran day-to-day operations of the enterprise Learning Management System used for global internal training, managing roles and permissions for 10,000+ users.",
-      "Automated reporting workflows and curriculum integrations, speeding up delivery of training content to project stakeholders.",
+      "**Ran day-to-day operations of the enterprise LMS** used for global internal training, managing roles and permissions for 10,000+ users.",
+      "**Automated reporting workflows** and curriculum integrations, speeding up delivery of training content to project stakeholders.",
     ],
     stack: ["LMS administration", "Reporting automation"],
   },
